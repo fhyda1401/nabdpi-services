@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نبض باي | NabdPi - خدمات سريعة بـ 0.01 Pi</title>
+  <script src="https://sdk.minepi.com/pi-sdk.js"></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --success: #10b981;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 20px; }
+    .container { max-width: 780px; margin: 0 auto; }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    h1 { margin: 0; font-size: 1.4rem; }
+    .subtitle { margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+    .auth-box { display: flex; align-items: center; gap: 10px; }
+    .user-badge {
+      background: rgba(16, 185, 129, 0.15);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: 0.2s;
+    }
+    .btn-pi { background: var(--accent); color: #111827; }
+    .btn-pi:hover { background: var(--accent-hover); }
+    .btn-pay { background: var(--success); color: #06281e; width: 100%; margin-top: 12px; }
+    .btn-pay:hover { filter: brightness(1.08); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .service-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .price { display: inline-block; margin-top: 10px; font-weight: 800; color: var(--accent); font-size: 1rem; }
+    .input-panel, .result-card, .status-box {
+      margin-top: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    label { display: block; font-size: 0.9rem; font-weight: 700; margin-bottom: 8px; }
+    textarea {
+      width: 100%;
+      min-height: 76px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      resize: vertical;
+    }
+    .result-card { border-color: rgba(16, 185, 129, 0.5); }
+    .result-title { color: #6ee7b7; font-weight: 800; font-size: 1.05rem; margin: 0 0 8px; }
+    .result-card ul { margin: 10px 0 0; padding-right: 18px; color: #e2e8f0; line-height: 1.7; }
+    .status-box { font-size: 0.88rem; color: var(--muted); line-height: 1.6; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>نبض باي — NabdPi</h1>
+        <p class="subtitle">دخول بحساب Pi + دفع 0.01 Pi + فتح وتسليم نتيجة الخدمة تلقائياً</p>
+      </div>
+      <div class="auth-box">
+        <span id="userBadge" class="user-badge" style="display: none;"></span>
+        <button id="piLoginBtn" class="btn-pi">دخول عبر Pi</button>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="service-card">
+        <div>
+          <h3>فحص وتدقيق رابط أو واجهة</h3>
+          <p class="subtitle">مراجعة سريعة لصفحة هبوط أو رابط مشروع قبل النشر.</p>
+          <span class="price">0.01 Pi</span>
+        </div>
+        <button class="btn-pay" data-service-id="audit_check" data-service-name="فحص وتدقيق رابط أو واجهة">
+          ادفع 0.01 Pi للخدمة
+        </button>
+      </div>
+
+      <div class="service-card">
+        <div>
+          <h3>صياغة نص أو وصف تسويقي</h3>
+          <p class="subtitle">تجهيز وصف مختصر وجاهز لمنتج أو خدمة رقمية.</p>
+          <span class="price">0.01 Pi</span>
+        </div>
+        <button class="btn-pay" data-service-id="copy_writing" data-service-name="صياغة نص أو وصف تسويقي">
+          ادفع 0.01 Pi للخدمة
+        </button>
+      </div>
+
+      <div class="service-card">
+        <div>
+          <h3>إشارة فنية أو ملخص بيانات</h3>
+          <p class="subtitle">قراءة سريعة لقيم أو أرقام محددة بناءً على طلبك.</p>
+          <span class="price">0.01 Pi</span>
+        </div>
+        <button class="btn-pay" data-service-id="data_summary" data-service-name="إشارة فنية أو ملخص بيانات">
+          ادفع 0.01 Pi للخدمة
+        </button>
+      </div>
+    </section>
+
+    <div class="input-panel">
+      <label for="serviceInput">تفاصيل الخدمة أو الرابط أو النص المطلوب تنفيذه (اختياري):</label>
+      <textarea id="serviceInput" placeholder="مثال: رابط متجري أو اسم المنتج أو الأرقام التي تريد تلخيصها..."></textarea>
+    </div>
+
+    <div id="resultCard" class="result-card" style="display: none;">
+      <h3 id="resultTitle" class="result-title"></h3>
+      <p id="resultSummary" style="margin: 0; line-height: 1.7;"></p>
+      <ul id="resultTips"></ul>
+    </div>
+
+    <div id="statusLog" class="status-box">الحالة: جاهز. اضغط "دخول عبر Pi" داخل Pi Browser للبدء.</div>
+  </div>
+
+  <script>
+    const SANDBOX_MODE = true;
+    const SERVICE_PRICE_PI = 0.01;
+    const BACKEND_URL = "https://nabdpi-services.onrender.com";
+
+    let currentUser = null;
+    let pendingContext = { serviceId: "", serviceName: "", userInput: "" };
+
+    const statusLog = document.getElementById("statusLog");
+    const loginBtn = document.getElementById("piLoginBtn");
+    const userBadge = document.getElementById("userBadge");
+    const serviceInputEl = document.getElementById("serviceInput");
+    const resultCard = document.getElementById("resultCard");
+    const resultTitle = document.getElementById("resultTitle");
+    const resultSummary = document.getElementById("resultSummary");
+    const resultTips = document.getElementById("resultTips");
+
+    function logStatus(msg) {
+      const time = new Date().toLocaleTimeString("ar-SA");
+      statusLog.textContent = `[${time}] ${msg}`;
+    }
+
+    function renderDelivery(order) {
+      if (!order || !order.delivery) return;
+      resultTitle.textContent = `${order.delivery.title} (${order.serviceName})`;
+      resultSummary.textContent = order.delivery.summary;
+      resultTips.innerHTML = "";
+
+      (order.delivery.recommendations || []).forEach((tip) => {
+        const li = document.createElement("li");
+        li.textContent = tip;
+        resultTips.appendChild(li);
+      });
+
+      resultCard.style.display = "block";
+      resultCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    if (window.Pi) {
+      window.Pi.init({ version: "2.0", sandbox: SANDBOX_MODE });
+    } else {
+      logStatus("تنبيه: لم يتم العثور على Pi SDK. افتح الصفحة داخل Pi Browser.");
+    }
+
+    function onIncompletePaymentFound(payment) {
+      logStatus(`تم العثور على دفعة غير مكتملة (${payment.identifier}).`);
+    }
+
+    async function loginWithPi() {
+      if (!window.Pi) {
+        logStatus("يرجى فتح التطبيق من داخل Pi Browser لتسجيل الدخول.");
+        return;
+      }
+
+      try {
+        loginBtn.disabled = true;
+        loginBtn.textContent = "جاري الدخول...";
+        const authResult = await window.Pi.authenticate(["username", "payments"], onIncompletePaymentFound);
+        currentUser = authResult.user;
+
+        userBadge.textContent = `مرحباً، @${currentUser.username}`;
+        userBadge.style.display = "inline-block";
+        loginBtn.textContent = "تحديث الحساب";
+        logStatus(`تم تسجيل الدخول بنجاح بحساب @${currentUser.username}`);
+      } catch (err) {
+        logStatus(`تعذر تسجيل الدخول: ${err && err.message ? err.message : "تم الإلغاء"}`);
+      } finally {
+        loginBtn.disabled = false;
+        if (!currentUser) loginBtn.textContent = "دخول عبر Pi";
+      }
+    }
+
+    async function payForService(serviceId, serviceName) {
+      if (!window.Pi) {
+        logStatus("الدفع متاح فقط داخل Pi Browser.");
+        return;
+      }
+
+      if (!currentUser) {
+        await loginWithPi();
+        if (!currentUser) return;
+      }
+
+      const userInput = serviceInputEl.value.trim();
+      pendingContext = { serviceId, serviceName, userInput };
+
+      const paymentData = {
+        amount: SERVICE_PRICE_PI,
+        memo: `نبض باي - ${serviceName}`,
+        metadata: {
+          app: "NabdPi",
+          serviceId,
+          serviceName,
+          userUid: currentUser.uid
+        }
+      };
+
+      const callbacks = {
+        onReadyForServerApproval: async function (paymentId) {
+          logStatus(`جاري اعتماد الدفعة (${paymentId}) من الخادم...`);
+          const res = await fetch(`${BACKEND_URL}/api/pi/approve`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ paymentId })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) {
+            throw new Error(data.error || "فشلت موافقة الخادم");
+          }
+          logStatus(`تمت موافقة الخادم على الدفعة (${paymentId}). أكمل التأكيد في Pi Browser.`);
+        },
+
+        onReadyForServerCompletion: async function (paymentId, txid) {
+          logStatus(`جاري إكمال الدفعة (${txid}) وتسليم الخدمة تلقائياً...`);
+          const res = await fetch(`${BACKEND_URL}/api/pi/complete`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              paymentId,
+              txid,
+              serviceId: pendingContext.serviceId,
+              serviceName: pendingContext.serviceName,
+              userInput: pendingContext.userInput,
+              username: currentUser.username
+            })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) {
+            throw new Error(data.error || "فشل إكمال الدفعة أو تسليم الخدمة");
+          }
+
+          renderDelivery(data.order);
+          logStatus(`تم دفع ${SERVICE_PRICE_PI} Pi بنجاح وتم تسليم نتيجة الخدمة تلقائياً.`);
+        },
+
+        onCancel: function (paymentId) {
+          logStatus(`تم إلغاء الدفعة (${paymentId}).`);
+        },
+
+        onError: function (error) {
+          logStatus(`خطأ أثناء العملية: ${error && error.message ? error.message : "خطأ غير معروف"}`);
+        }
+      };
+
+      window.Pi.createPayment(paymentData, callbacks);
+    }
+
+    loginBtn.addEventListener("click", loginWithPi);
+
+    document.querySelectorAll(".btn-pay").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        payForService(btn.getAttribute("data-service-id"), btn.getAttribute("data-service-name"));
+      });
+    });
+  </script>
+</body>
+</html>
