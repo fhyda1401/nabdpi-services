@@ -27,6 +27,7 @@
       --purple-dark: #5b21b6;
       --emerald: #10b981;
       --emerald-light: #6ee7b7;
+      --pi-green: #22c55e;
       --danger: #f43f5e;
       --shadow: 0 18px 40px -15px rgba(0, 0, 0, 0.65);
     }
@@ -48,6 +49,17 @@
       color: var(--text);
       padding: 18px 14px 44px;
       line-height: 1.6;
+    }
+
+    .pi-green {
+      color: var(--pi-green);
+      font-weight: 900;
+      display: inline-block;
+    }
+
+    .btn-pay .pi-green {
+      color: #052e16;
+      text-shadow: 0 0 8px rgba(34, 197, 94, 0.45);
     }
 
     .container {
@@ -100,7 +112,7 @@
       justify-content: center;
       font-size: 1.6rem;
       font-weight: 900;
-      color: #0f172a;
+      color: var(--pi-green);
       box-shadow: 0 8px 20px rgba(245, 158, 11, 0.35);
       flex-shrink: 0;
     }
@@ -655,13 +667,13 @@
     <!-- Hero Header (Complaints Quick Button in Top Left in RTL) -->
     <header class="hero-header">
       <div class="brand-wrap">
-        <div class="brand-logo">π</div>
+        <div class="brand-logo"><span class="pi-green">π</span></div>
         <div>
           <h1 class="brand-title">
             نبض باي — NabdPi
             <span class="mainnet-pill">● Mainnet Live</span>
           </h1>
-          <p class="brand-sub">منصة الخدمات الرقمية الفورية بعملة Pi — تنفيذ ذكي وتسليم تلقائي خلال ثوانٍ</p>
+          <p class="brand-sub">منصة الخدمات الرقمية الفورية بعملة <span class="pi-green">π</span> — تنفيذ ذكي وتسليم تلقائي خلال ثوانٍ</p>
         </div>
       </div>
 
@@ -670,7 +682,7 @@
           🛡️ الشكاوى والدعم
         </a>
         <span id="userBadge" class="user-chip" style="display: none;"></span>
-        <button id="piLoginBtn" class="btn-gold">دخول عبر Pi</button>
+        <button id="piLoginBtn" class="btn-gold">دخول عبر <span class="pi-green">π</span></button>
       </div>
     </header>
 
@@ -683,7 +695,7 @@
           <span id="discountBadge" class="badge-tag">خصم 50% عند إتمام 30 يوم</span>
         </div>
         <p style="margin: 0; font-size: 0.85rem; color: var(--muted);">
-          سجّل دخولك اليومي واجمع النقاط؛ عند إكمال <strong>30 يوماً</strong> تحصل على <strong>خصم 50%</strong> على جميع الخدمات (0.005 Pi بدلاً من 0.01 Pi).
+          سجّل دخولك اليومي واجمع النقاط؛ عند إكمال <strong>30 يوماً</strong> تحصل على <strong>خصم 50%</strong> على جميع الخدمات (0.000001 <span class="pi-green">π</span> بدلاً من 0.000002 <span class="pi-green">π</span>).
         </p>
         <div class="progress-track">
           <div id="streakFill" class="progress-fill"></div>
@@ -716,7 +728,7 @@
           <span class="badge-tag">+50 نقطة لكل إحالة</span>
         </div>
         <p style="margin: 0; font-size: 0.84rem; color: var(--muted);">
-          شارك رابطك الخاص مع رواد Pi؛ عند دخول صديقك عبر رابطك يحصل على مكافأة ترحيبية وتكسب 50 نقطة إضافية.
+          شارك رابطك الخاص مع رواد <span class="pi-green">π</span>؛ عند دخول صديقك عبر رابطك يحصل على مكافأة ترحيبية وتكسب 50 نقطة إضافية.
         </p>
         <div class="ref-box">
           <input id="refLinkInput" class="ref-input" type="text" readonly value="سجّل الدخول لتوليد رابط إحالتك" />
@@ -740,7 +752,7 @@
       <button class="tab-btn" data-filter="business">النمو والأعمال</button>
     </div>
 
-    <!-- 12 Services Grid (Original 9 + 3 New Complementary Services) -->
+    <!-- 12 Services Grid -->
     <section class="services-grid" id="servicesGrid">
       <!-- 1 -->
       <div class="service-card" data-category="tech">
@@ -752,12 +764,12 @@
           <h3>فحص وتدقيق رابط أو واجهة</h3>
           <p class="service-desc">مراجعة سريعة لصفحة هبوط أو رابط مشروع قبل النشر لاكتشاف ملاحظات التحسين.</p>
           <div class="price-row">
-            <span class="price-current" data-price-label>0.01 Pi</span>
-            <span class="price-old" style="display: none;">0.01 Pi</span>
+            <span class="price-current" data-price-label>0.000002 <span class="pi-green">π</span></span>
+            <span class="price-old" style="display: none;">0.000002 <span class="pi-green">π</span></span>
           </div>
         </div>
         <button class="btn-pay" data-service-id="audit_check" data-service-name="فحص وتدقيق رابط أو واجهة">
-          اطلب الخدمة الآن — 0.01 Pi
+          اطلب الخدمة الآن — 0.000002 <span class="pi-green">π</span>
         </button>
       </div>
 
@@ -771,12 +783,12 @@
           <h3>صياغة نص أو وصف تسويقي</h3>
           <p class="service-desc">تجهيز وصف مختصر وجاهز لمنتج أو خدمة رقمية بأسلوب جذاب يزيد المبيعات.</p>
           <div class="price-row">
-            <span class="price-current" data-price-label>0.01 Pi</span>
-            <span class="price-old" style="display: none;">0.01 Pi</span>
+            <span class="price-current" data-price-label>0.000002 <span class="pi-green">π</span></span>
+            <span class="price-old" style="display: none;">0.000002 <span class="pi-green">π</span></span>
           </div>
         </div>
         <button class="btn-pay" data-service-id="copy_writing" data-service-name="صياغة نص أو وصف تسويقي">
-          اطلب الخدمة الآن — 0.01 Pi
+          اطلب الخدمة الآن — 0.000002 <span class="pi-green">π</span>
         </button>
       </div>
 
@@ -790,12 +802,12 @@
           <h3>إشارة فنية أو ملخص بيانات</h3>
           <p class="service-desc">قراءة سريعة لقيم أو أرقام محددة بناءً على طلبك وتلخيصها في نقاط واضحة.</p>
           <div class="price-row">
-            <span class="price-current" data-price-label>0.01 Pi</span>
-            <span class="price-old" style="display: none;">0.01 Pi</span>
+            <span class="price-current" data-price-label>0.000002 <span class="pi-green">π</span></span>
+            <span class="price-old" style="display: none;">0.000002 <span class="pi-green">π</span></span>
           </div>
         </div>
         <button class="btn-pay" data-service-id="data_summary" data-service-name="إشارة فنية أو ملخص بيانات">
-          اطلب الخدمة الآن — 0.01 Pi
+          اطلب الخدمة الآن — 0.000002 <span class="pi-green">π</span>
         </button>
       </div>
 
@@ -809,12 +821,12 @@
           <h3>توليد كلمات مفتاحية وعناوين SEO</h3>
           <p class="service-desc">اقتراح عناوين وكلمات بحثية لرفع ظهور متجرك أو موقعك في محركات البحث.</p>
           <div class="price-row">
-            <span class="price-current" data-price-label>0.01 Pi</span>
-            <span class="price-old" style="display: none;">0.01 Pi</span>
+            <span class="price-current" data-price-label>0.000002 <span class="pi-green">π</span></span>
+            <span class="price-old" style="display: none;">0.000002 <span class="pi-green">π</span></span>
           </div>
         </div>
         <button class="btn-pay" data-service-id="seo_keywords" data-service-name="توليد كلمات مفتاحية وعناوين SEO">
-          اطلب الخدمة الآن — 0.01 Pi
+          اطلب الخدمة الآن — 0.000002 <span class="pi-green">π</span>
         </button>
       </div>
 
@@ -828,12 +840,12 @@
           <h3>كتابة منشور تسويقي لمنصات التواصل</h3>
           <p class="service-desc">صياغة منشور جذاب مع هاشتاقات جاهزة للنشر الفوري على منصات التواصل.</p>
           <div class="price-row">
-            <span class="price-current" data-price-label>0.01 Pi</span>
-            <span class="price-old" style="display: none;">0.01 Pi</span>
+            <span class="price-current" data-price-label>0.000002 <span class="pi-green">π</span></span>
+            <span class="price-old" style="display: none;">0.000002 <span class="pi-green">π</span></span>
           </div>
         </div>
         <button class="btn-pay" data-service-id="social_post" data-service-name="كتابة منشور تسويقي لمنصات التواصل">
-          اطلب الخدمة الآن — 0.01 Pi
+          اطلب الخدمة الآن — 0.000002 <span class="pi-green">π</span>
         </button>
       </div>
 
@@ -847,12 +859,12 @@
           <h3>خطة إطلاق سريعة لمشروع أو منتج</h3>
           <p class="service-desc">تقسيم فكرتك إلى خطوات تنفيذية واضحة وقابلة للتطبيق خلال أيام.</p>
           <div class="price-row">
-            <span class="price-current" data-price-label>0.01 Pi</span>
-            <span class="price-old" style="display: none;">0.01 Pi</span>
+            <span class="price-current" data-price-label>0.000002 <span class="pi-green">π</span></span>
+            <span class="price-old" style="display: none;">0.000002 <span class="pi-green">π</span></span>
           </div>
         </div>
         <button class="btn-pay" data-service-id="idea_plan" data-service-name="خطة إطلاق سريعة لمشروع أو منتج">
-          اطلب الخدمة الآن — 0.01 Pi
+          اطلب الخدمة الآن — 0.000002 <span class="pi-green">π</span>
         </button>
       </div>
 
@@ -866,12 +878,12 @@
           <h3>تدقيق لغوي وإعادة صياغة احترافية</h3>
           <p class="service-desc">تحسين صياغة أي نص عربي وتصحيح أخطائه الإملائية والأسلوبية باحترافية.</p>
           <div class="price-row">
-            <span class="price-current" data-price-label>0.01 Pi</span>
-            <span class="price-old" style="display: none;">0.01 Pi</span>
+            <span class="price-current" data-price-label>0.000002 <span class="pi-green">π</span></span>
+            <span class="price-old" style="display: none;">0.000002 <span class="pi-green">π</span></span>
           </div>
         </div>
         <button class="btn-pay" data-service-id="text_polish" data-service-name="تدقيق لغوي وإعادة صياغة احترافية">
-          اطلب الخدمة الآن — 0.01 Pi
+          اطلب الخدمة الآن — 0.000002 <span class="pi-green">π</span>
         </button>
       </div>
 
@@ -885,12 +897,12 @@
           <h3>إعداد أسئلة شائعة (FAQ) لعملائك</h3>
           <p class="service-desc">صياغة أهم الأسئلة وإجاباتها المقنعة لصفحة المنتج أو الخدمة لرفع الثقة.</p>
           <div class="price-row">
-            <span class="price-current" data-price-label>0.01 Pi</span>
-            <span class="price-old" style="display: none;">0.01 Pi</span>
+            <span class="price-current" data-price-label>0.000002 <span class="pi-green">π</span></span>
+            <span class="price-old" style="display: none;">0.000002 <span class="pi-green">π</span></span>
           </div>
         </div>
         <button class="btn-pay" data-service-id="faq_builder" data-service-name="إعداد أسئلة شائعة (FAQ) لعملائك">
-          اطلب الخدمة الآن — 0.01 Pi
+          اطلب الخدمة الآن — 0.000002 <span class="pi-green">π</span>
         </button>
       </div>
 
@@ -904,16 +916,16 @@
           <h3>اقتراح باقات تسعير وعرض ترويجي</h3>
           <p class="service-desc">تصميم هيكل أسعار وعرض إقناعي لزيادة مبيعاتك وتحويل الزوار إلى مشترين.</p>
           <div class="price-row">
-            <span class="price-current" data-price-label>0.01 Pi</span>
-            <span class="price-old" style="display: none;">0.01 Pi</span>
+            <span class="price-current" data-price-label>0.000002 <span class="pi-green">π</span></span>
+            <span class="price-old" style="display: none;">0.000002 <span class="pi-green">π</span></span>
           </div>
         </div>
         <button class="btn-pay" data-service-id="pricing_offer" data-service-name="اقتراح باقات تسعير وعرض ترويجي">
-          اطلب الخدمة الآن — 0.01 Pi
+          اطلب الخدمة الآن — 0.000002 <span class="pi-green">π</span>
         </button>
       </div>
 
-      <!-- 10 (New Service 1) -->
+      <!-- 10 -->
       <div class="service-card" data-category="business">
         <div>
           <div class="card-top">
@@ -923,16 +935,16 @@
           <h3>تحليل منافسين ونقاط التميز</h3>
           <p class="service-desc">تحديد نقاط القوة والفرص التي تجعل منتجك أو خدمتك تتفوق في السوق.</p>
           <div class="price-row">
-            <span class="price-current" data-price-label>0.01 Pi</span>
-            <span class="price-old" style="display: none;">0.01 Pi</span>
+            <span class="price-current" data-price-label>0.000002 <span class="pi-green">π</span></span>
+            <span class="price-old" style="display: none;">0.000002 <span class="pi-green">π</span></span>
           </div>
         </div>
         <button class="btn-pay" data-service-id="competitor_scan" data-service-name="تحليل منافسين ونقاط التميز">
-          اطلب الخدمة الآن — 0.01 Pi
+          اطلب الخدمة الآن — 0.000002 <span class="pi-green">π</span>
         </button>
       </div>
 
-      <!-- 11 (New Service 2) -->
+      <!-- 11 -->
       <div class="service-card" data-category="marketing">
         <div>
           <div class="card-top">
@@ -942,16 +954,16 @@
           <h3>صياغة رسالة بيع أو تواصل مباشر</h3>
           <p class="service-desc">إعداد رسالة إقناع احترافية لإرسالها للعملاء أو الشركاء عبر واتساب أو البريد.</p>
           <div class="price-row">
-            <span class="price-current" data-price-label>0.01 Pi</span>
-            <span class="price-old" style="display: none;">0.01 Pi</span>
+            <span class="price-current" data-price-label>0.000002 <span class="pi-green">π</span></span>
+            <span class="price-old" style="display: none;">0.000002 <span class="pi-green">π</span></span>
           </div>
         </div>
         <button class="btn-pay" data-service-id="sales_pitch" data-service-name="صياغة رسالة بيع أو تواصل مباشر">
-          اطلب الخدمة الآن — 0.01 Pi
+          اطلب الخدمة الآن — 0.000002 <span class="pi-green">π</span>
         </button>
       </div>
 
-      <!-- 12 (New Service 3) -->
+      <!-- 12 -->
       <div class="service-card" data-category="tech">
         <div>
           <div class="card-top">
@@ -961,12 +973,12 @@
           <h3>جدول أفكار محتوى لـ 7 أيام</h3>
           <p class="service-desc">خطة مواضيع يومية متكاملة لمدة أسبوع لتنشيط حسابك أو متجرك باستمرار.</p>
           <div class="price-row">
-            <span class="price-current" data-price-label>0.01 Pi</span>
-            <span class="price-old" style="display: none;">0.01 Pi</span>
+            <span class="price-current" data-price-label>0.000002 <span class="pi-green">π</span></span>
+            <span class="price-old" style="display: none;">0.000002 <span class="pi-green">π</span></span>
           </div>
         </div>
         <button class="btn-pay" data-service-id="content_week" data-service-name="جدول أفكار محتوى لـ 7 أيام">
-          اطلب الخدمة الآن — 0.01 Pi
+          اطلب الخدمة الآن — 0.000002 <span class="pi-green">π</span>
         </button>
       </div>
     </section>
@@ -1052,8 +1064,8 @@
 
   <script>
     const SANDBOX_MODE = false;
-    const BASE_PRICE_PI = 0.01;
-    const DISCOUNTED_PRICE_PI = 0.005; // خصم 50%
+    const BASE_PRICE_PI = 0.000002;
+    const DISCOUNTED_PRICE_PI = 0.000001; // خصم 50%
     const BACKEND_URL = "https://nabdpi-services.onrender.com";
     const STORAGE_KEY = "nabdpi_loyalty_v1";
     const COMPLAINTS_KEY = "nabdpi_complaints_v1";
@@ -1082,6 +1094,11 @@
     const resultSummary = document.getElementById("resultSummary");
     const resultTips = document.getElementById("resultTips");
     const toastEl = document.getElementById("toast");
+
+    function formatPiAmount(amount, withDiscountLabel = false) {
+      const suffix = withDiscountLabel ? " (خصم 50%)" : "";
+      return `${amount} <span class="pi-green">π</span>${suffix}`;
+    }
 
     function showToast(text) {
       toastEl.textContent = text;
@@ -1159,13 +1176,14 @@
         const payBtn = card.querySelector(".btn-pay");
 
         if (hasDiscount) {
-          currentEl.textContent = `${DISCOUNTED_PRICE_PI} Pi (خصم 50%)`;
+          currentEl.innerHTML = formatPiAmount(DISCOUNTED_PRICE_PI, true);
+          oldEl.innerHTML = formatPiAmount(BASE_PRICE_PI, false);
           oldEl.style.display = "inline";
-          payBtn.textContent = `اطلب بخصم 50% — ${DISCOUNTED_PRICE_PI} Pi`;
+          payBtn.innerHTML = `اطلب بخصم 50% — ${formatPiAmount(DISCOUNTED_PRICE_PI, false)}`;
         } else {
-          currentEl.textContent = `${BASE_PRICE_PI} Pi`;
+          currentEl.innerHTML = formatPiAmount(BASE_PRICE_PI, false);
           oldEl.style.display = "none";
-          payBtn.textContent = `اطلب الخدمة الآن — ${BASE_PRICE_PI} Pi`;
+          payBtn.innerHTML = `اطلب الخدمة الآن — ${formatPiAmount(BASE_PRICE_PI, false)}`;
         }
       });
 
@@ -1360,7 +1378,7 @@
         const res = await fetch(`${BACKEND_URL}/`, { method: "GET" });
         if (res.ok || res.status < 500) {
           backendAwake = true;
-          logStatus("الخادم متصل وجاهز على Mainnet. اضغط \"دخول عبر Pi\" للبدء.");
+          logStatus("الخادم متصل وجاهز على Mainnet. اضغط \"دخول عبر π\" للبدء.");
         }
       } catch (e) {
         logStatus("تنبيه: تعذر الوصول السريع للخادم، سيتم إعادة المحاولة تلقائياً عند الدفع.");
@@ -1425,7 +1443,7 @@
           ]
         },
         competitor_scan: {
-          title: "تحليل المنافسين ونقاط التميز المقترحة",
+          title: "تحليل منافسين ونقاط التميز المقترحة",
           summary: `نظرة استراتيجية لتفوق مشروعك في مجال: ${topic}`,
           recommendations: [
             `نقطة التفوق الأولى: سرعة التنفيذ والتسليم الفوري في ${topic} مقارنة بالحلول التقليدية.`,
@@ -1536,7 +1554,7 @@
         logStatus(`تعذر تسجيل الدخول: ${err && err.message ? err.message : "تم الإلغاء"}`);
       } finally {
         loginBtn.disabled = false;
-        if (!currentUser) loginBtn.textContent = "دخول عبر Pi";
+        if (!currentUser) loginBtn.innerHTML = 'دخول عبر <span class="pi-green">π</span>';
       }
     }
 
@@ -1612,7 +1630,7 @@
 
           renderDelivery(data.order);
           showToast("🎉 تم الدفع بنجاح وحصلت على +15 نقطة مكافأة!");
-          logStatus(`تم دفع ${pendingContext.paidAmount} Pi بنجاح وتحويله لمحفظة التطبيق وتسليم الخدمة.`);
+          logStatus(`تم دفع ${pendingContext.paidAmount} π بنجاح وتحويله لمحفظة التطبيق وتسليم الخدمة.`);
         },
 
         onCancel: function (paymentId) {
