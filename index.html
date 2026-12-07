@@ -3,236 +3,1075 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>نبض باي | NabdPi - خدمات سريعة بـ 0.01 Pi</title>
+  <title>نبض باي | NabdPi — منصة الخدمات الرقمية الذكية على Pi Mainnet</title>
   <script src="https://sdk.minepi.com/pi-sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
+      --bg-main: #070b14;
+      --bg-gradient: radial-gradient(circle at 15% 10%, rgba(124, 58, 237, 0.22), transparent 40%),
+                     radial-gradient(circle at 85% 15%, rgba(245, 158, 11, 0.16), transparent 38%),
+                     radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.12), transparent 45%);
+      --card: rgba(17, 24, 39, 0.78);
+      --card-solid: #111827;
+      --card-hover: rgba(30, 41, 59, 0.92);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-gold: rgba(245, 158, 11, 0.45);
       --text: #f8fafc;
       --muted: #94a3b8;
-      --accent: #f59e0b;
-      --accent-hover: #d97706;
-      --success: #10b981;
-      --border: #334155;
+      --gold: #f59e0b;
+      --gold-light: #fcd34d;
+      --purple: #8b5cf6;
+      --purple-dark: #5b21b6;
+      --emerald: #10b981;
+      --emerald-light: #6ee7b7;
+      --danger: #f43f5e;
+      --shadow: 0 18px 40px -15px rgba(0, 0, 0, 0.65);
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 20px; }
-    .container { max-width: 920px; margin: 0 auto; }
-    header {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-main);
+      background-image: var(--bg-gradient);
+      color: var(--text);
+      padding: 18px 14px 44px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    /* Top Navigation & Brand Header */
+    .hero-header {
+      background: linear-gradient(135deg, rgba(30, 27, 75, 0.88), rgba(15, 23, 42, 0.92));
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
       margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
     }
-    h1 { margin: 0; font-size: 1.4rem; }
-    .subtitle { margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
-    .auth-box { display: flex; align-items: center; gap: 10px; }
-    .user-badge {
-      background: rgba(16, 185, 129, 0.15);
-      color: #6ee7b7;
+
+    .hero-header::after {
+      content: "";
+      position: absolute;
+      top: -60px;
+      left: -60px;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.22), transparent 70%);
+      pointer-events: none;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #f59e0b, #b45309);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: #0f172a;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mainnet-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--emerald-light);
       border: 1px solid rgba(16, 185, 129, 0.4);
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      font-weight: 600;
     }
+
+    .brand-sub {
+      margin: 4px 0 0;
+      color: #cbd5e1;
+      font-size: 0.92rem;
+    }
+
+    .auth-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      z-index: 2;
+    }
+
+    .user-chip {
+      background: rgba(139, 92, 246, 0.18);
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      color: #ddd6fe;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
     button {
       cursor: pointer;
       border: none;
-      border-radius: 10px;
-      padding: 10px 16px;
-      font-weight: 700;
+      border-radius: 12px;
+      font-weight: 800;
       font-size: 0.92rem;
-      transition: 0.2s;
+      transition: all 0.22s ease;
     }
-    .btn-pi { background: var(--accent); color: #111827; }
-    .btn-pi:hover { background: var(--accent-hover); }
-    .btn-pay { background: var(--success); color: #06281e; width: 100%; margin-top: 12px; }
-    .btn-pay:hover { filter: brightness(1.08); }
-    .grid {
+
+    .btn-gold {
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #0f172a;
+      padding: 11px 18px;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.28);
+    }
+    .btn-gold:hover { transform: translateY(-1px); filter: brightness(1.07); }
+
+    .btn-purple {
+      background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+      color: #fff;
+      padding: 10px 15px;
+    }
+    .btn-purple:hover { filter: brightness(1.1); }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 14px;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold-light); }
+
+    .btn-complaint-top {
+      background: rgba(244, 63, 94, 0.15);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      color: #fda4af;
+      padding: 10px 14px;
+      text-decoration: none;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .btn-complaint-top:hover {
+      background: rgba(244, 63, 94, 0.26);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    /* Rewards, 30-Day Streak (50% Discount) & Referral Hub */
+    .loyalty-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .glass-panel {
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .badge-tag {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--gold-light);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .badge-active-discount {
+      background: rgba(16, 185, 129, 0.2);
+      color: var(--emerald-light);
+      border: 1px solid rgba(16, 185, 129, 0.5);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin: 10px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #8b5cf6, #f59e0b, #10b981);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .stats-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .points-num {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--gold-light);
+    }
+
+    .ref-box {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .ref-input {
+      flex: 1;
+      background: rgba(7, 11, 20, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      color: #cbd5e1;
+      font-size: 0.82rem;
+      direction: ltr;
+    }
+
+    /* Request Input Box */
+    .request-box {
+      background: linear-gradient(180deg, rgba(17, 24, 39, 0.9), rgba(15, 23, 42, 0.95));
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .request-box label {
+      display: block;
+      font-weight: 800;
+      font-size: 0.96rem;
+      margin-bottom: 8px;
+      color: #e2e8f0;
+    }
+
+    textarea, input[type="text"], select {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(7, 11, 20, 0.9);
+      color: var(--text);
+      padding: 11px 14px;
+      font-size: 0.92rem;
+      transition: border-color 0.2s;
+    }
+
+    textarea {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    textarea:focus, input[type="text"]:focus, select:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    /* Category Filter Tabs */
+    .tabs-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      background: rgba(17, 24, 39, 0.8);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(139, 92, 246, 0.22));
+      border-color: var(--gold);
+      color: #fff;
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
       gap: 16px;
     }
+
     .service-card {
       background: var(--card);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
+      border-radius: 18px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      transition: all 0.25s ease;
+      position: relative;
     }
-    .service-card h3 { margin: 0 0 6px; font-size: 1.05rem; }
-    .price { display: inline-block; margin-top: 10px; font-weight: 800; color: var(--accent); font-size: 1rem; }
-    .input-panel, .result-card, .status-box {
-      margin-top: 18px;
-      background: var(--card);
+
+    .service-card:hover {
+      transform: translateY(-3px);
+      background: var(--card-hover);
+      border-color: rgba(245, 158, 11, 0.45);
+      box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.75);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .service-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(139, 92, 246, 0.16);
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .cat-pill {
+      font-size: 0.72rem;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 3px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .service-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+
+    .service-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .price-current {
+      font-weight: 900;
+      font-size: 1.05rem;
+      color: var(--gold-light);
+    }
+
+    .price-old {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .btn-pay {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #032219;
+      width: 100%;
+      padding: 11px 14px;
+      margin-top: 12px;
+      font-size: 0.93rem;
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.25);
+    }
+    .btn-pay:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    /* Result & Status */
+    .result-card {
+      margin-top: 20px;
+      background: linear-gradient(135deg, rgba(6, 78, 59, 0.35), rgba(17, 24, 39, 0.95));
+      border: 1px solid rgba(16, 185, 129, 0.55);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .result-title {
+      color: var(--emerald-light);
+      font-weight: 900;
+      font-size: 1.12rem;
+      margin: 0 0 8px;
+    }
+
+    .result-card ul {
+      margin: 12px 0 0;
+      padding-right: 20px;
+      color: #e2e8f0;
+      line-height: 1.8;
+    }
+
+    .status-box {
+      margin-top: 16px;
+      background: rgba(15, 23, 42, 0.85);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px;
+      padding: 14px 16px;
+      font-size: 0.86rem;
+      color: #cbd5e1;
+      white-space: pre-wrap;
     }
-    label { display: block; font-size: 0.9rem; font-weight: 700; margin-bottom: 8px; }
-    textarea {
-      width: 100%;
-      min-height: 82px;
-      border-radius: 10px;
+
+    /* Complaints Center Section (Bottom) */
+    .complaints-section {
+      margin-top: 26px;
+      background: linear-gradient(160deg, rgba(24, 24, 46, 0.92), rgba(15, 23, 42, 0.96));
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .complaints-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .complaints-header h2 {
+      margin: 0;
+      font-size: 1.28rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .complaint-topics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .topic-card {
+      background: rgba(17, 24, 39, 0.85);
       border: 1px solid var(--border);
-      background: #0f172a;
+      border-radius: 14px;
+      padding: 12px 14px;
+      text-align: right;
       color: var(--text);
-      padding: 10px 12px;
-      font-size: 0.92rem;
-      resize: vertical;
+      transition: all 0.2s ease;
     }
-    .result-card { border-color: rgba(16, 185, 129, 0.5); }
-    .result-title { color: #6ee7b7; font-weight: 800; font-size: 1.05rem; margin: 0 0 8px; }
-    .result-card ul { margin: 10px 0 0; padding-right: 18px; color: #e2e8f0; line-height: 1.7; }
-    .status-box { font-size: 0.88rem; color: var(--muted); line-height: 1.6; white-space: pre-wrap; }
+
+    .topic-card:hover, .topic-card.selected {
+      border-color: var(--gold);
+      background: rgba(245, 158, 11, 0.12);
+      transform: translateY(-1px);
+    }
+
+    .topic-card strong {
+      display: block;
+      font-size: 0.92rem;
+      margin-bottom: 3px;
+    }
+
+    .topic-card span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .complaint-form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-bottom: 6px;
+    }
+
+    .btn-submit-complaint {
+      background: linear-gradient(135deg, #f43f5e, #be123c);
+      color: #fff;
+      padding: 11px 22px;
+      box-shadow: 0 6px 18px rgba(244, 63, 94, 0.28);
+    }
+    .btn-submit-complaint:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .complaints-list {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .complaint-item {
+      background: rgba(7, 11, 20, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .complaint-item-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .ticket-id {
+      font-weight: 800;
+      color: var(--gold-light);
+      font-size: 0.85rem;
+    }
+
+    .ticket-status {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--emerald-light);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid var(--gold);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+      z-index: 999;
+      display: none;
+    }
   </style>
 </head>
 <body>
   <div class="container">
-    <header>
-      <div>
-        <h1>نبض باي — NabdPi</h1>
-        <p class="subtitle">دخول بحساب Pi + دفع 0.01 Pi + فتح وتسليم نتيجة الخدمة تلقائياً (Mainnet)</p>
+    <!-- Hero Header (Complaints Quick Button in Top Left in RTL) -->
+    <header class="hero-header">
+      <div class="brand-wrap">
+        <div class="brand-logo">π</div>
+        <div>
+          <h1 class="brand-title">
+            نبض باي — NabdPi
+            <span class="mainnet-pill">● Mainnet Live</span>
+          </h1>
+          <p class="brand-sub">منصة الخدمات الرقمية الفورية بعملة Pi — تنفيذ ذكي وتسليم تلقائي خلال ثوانٍ</p>
+        </div>
       </div>
-      <div class="auth-box">
-        <span id="userBadge" class="user-badge" style="display: none;"></span>
-        <button id="piLoginBtn" class="btn-pi">دخول عبر Pi</button>
+
+      <div class="auth-controls">
+        <a href="#complaintsSection" class="btn-complaint-top" id="topComplaintBtn">
+          🛡️ الشكاوى والدعم
+        </a>
+        <span id="userBadge" class="user-chip" style="display: none;"></span>
+        <button id="piLoginBtn" class="btn-gold">دخول عبر Pi</button>
       </div>
     </header>
 
-    <div class="input-panel" style="margin-top: 0; margin-bottom: 18px;">
-      <label for="serviceInput">تفاصيل الخدمة أو الرابط أو النص المطلوب تنفيذه (اكتب طلبك هنا قبل اختيار الخدمة):</label>
-      <textarea id="serviceInput" placeholder="مثال: رابط متجري، اسم المنتج، نص تريد تدقيقه، أو فكرة مشروع تريد خطة إطلاق له..."></textarea>
+    <!-- Loyalty, 30-Day Streak (50% Discount) & Referral System -->
+    <section class="loyalty-grid">
+      <!-- 30-Day Check-in & 50% Discount -->
+      <div class="glass-panel">
+        <div class="panel-head">
+          <h3 class="panel-title">🔥 تحدي الدخول 30 يوماً</h3>
+          <span id="discountBadge" class="badge-tag">خصم 50% عند إتمام 30 يوم</span>
+        </div>
+        <p style="margin: 0; font-size: 0.85rem; color: var(--muted);">
+          سجّل دخولك اليومي واجمع النقاط؛ عند إكمال <strong>30 يوماً</strong> تحصل على <strong>خصم 50%</strong> على جميع الخدمات (0.005 Pi بدلاً من 0.01 Pi).
+        </p>
+        <div class="progress-track">
+          <div id="streakFill" class="progress-fill"></div>
+        </div>
+        <div class="stats-row">
+          <span style="font-size: 0.88rem; font-weight: 700;">التقدم: <strong id="streakCount" style="color: var(--gold-light);">0</strong> / 30 يوم</span>
+          <button id="dailyCheckinBtn" class="btn-purple">تسجيل حضور اليوم (+20 نقطة)</button>
+        </div>
+      </div>
+
+      <!-- Points & Rewards Wallet -->
+      <div class="glass-panel">
+        <div class="panel-head">
+          <h3 class="panel-title">🏆 رصيد النقاط والمكافآت</h3>
+          <span class="badge-tag">+15 نقطة لكل خدمة</span>
+        </div>
+        <div class="stats-row" style="margin-top: 6px;">
+          <div>
+            <div class="points-num"><span id="pointsBalance">0</span> <span style="font-size: 0.9rem; color: var(--muted);">نقطة</span></div>
+            <div style="font-size: 0.82rem; color: var(--muted);">استبدل 300 نقطة لتفعيل خصم 50% فوري</div>
+          </div>
+          <button id="redeemDiscountBtn" class="btn-outline">تفعيل خصم 50% (300 نقطة)</button>
+        </div>
+      </div>
+
+      <!-- Referral System -->
+      <div class="glass-panel">
+        <div class="panel-head">
+          <h3 class="panel-title">🤝 نظام الإحالة ومشاركة الأرباح</h3>
+          <span class="badge-tag">+50 نقطة لكل إحالة</span>
+        </div>
+        <p style="margin: 0; font-size: 0.84rem; color: var(--muted);">
+          شارك رابطك الخاص مع رواد Pi؛ عند دخول صديقك عبر رابطك يحصل على مكافأة ترحيبية وتكسب 50 نقطة إضافية.
+        </p>
+        <div class="ref-box">
+          <input id="refLinkInput" class="ref-input" type="text" readonly value="سجّل الدخول لتوليد رابط إحالتك" />
+          <button id="copyRefBtn" class="btn-gold" style="padding: 9px 14px;">نسخ</button>
+        </div>
+        <div style="margin-top: 8px; font-size: 0.8rem; color: var(--emerald-light);" id="refStatusText"></div>
+      </div>
+    </section>
+
+    <!-- User Input Box -->
+    <div class="request-box">
+      <label for="serviceInput">✍️ اكتب تفاصيل طلبك أو الرابط أو النص المطلوب تنفيذه قبل اختيار الخدمة:</label>
+      <textarea id="serviceInput" placeholder="مثال: رابط موقعك أو متجرك، اسم المنتج، نص تريد تدقيقه، منافس تريد تحليله، أو فكرة مشروع تريد خطة إطلاق له..."></textarea>
     </div>
 
-    <section class="grid">
-      <div class="service-card">
+    <!-- Category Tabs -->
+    <div class="tabs-bar">
+      <button class="tab-btn active" data-filter="all">جميع الخدمات (12)</button>
+      <button class="tab-btn" data-filter="marketing">التسويق والمحتوى</button>
+      <button class="tab-btn" data-filter="tech">التقنية والبيانات</button>
+      <button class="tab-btn" data-filter="business">النمو والأعمال</button>
+    </div>
+
+    <!-- 12 Services Grid (Original 9 + 3 New Complementary Services) -->
+    <section class="services-grid" id="servicesGrid">
+      <!-- 1 -->
+      <div class="service-card" data-category="tech">
         <div>
+          <div class="card-top">
+            <div class="service-icon">🔍</div>
+            <span class="cat-pill">التقنية والبيانات</span>
+          </div>
           <h3>فحص وتدقيق رابط أو واجهة</h3>
-          <p class="subtitle">مراجعة سريعة لصفحة هبوط أو رابط مشروع قبل النشر.</p>
-          <span class="price">0.01 Pi</span>
+          <p class="service-desc">مراجعة سريعة لصفحة هبوط أو رابط مشروع قبل النشر لاكتشاف ملاحظات التحسين.</p>
+          <div class="price-row">
+            <span class="price-current" data-price-label>0.01 Pi</span>
+            <span class="price-old" style="display: none;">0.01 Pi</span>
+          </div>
         </div>
         <button class="btn-pay" data-service-id="audit_check" data-service-name="فحص وتدقيق رابط أو واجهة">
-          ادفع 0.01 Pi للخدمة
+          اطلب الخدمة الآن — 0.01 Pi
         </button>
       </div>
 
-      <div class="service-card">
+      <!-- 2 -->
+      <div class="service-card" data-category="marketing">
         <div>
+          <div class="card-top">
+            <div class="service-icon">✍️</div>
+            <span class="cat-pill">التسويق والمحتوى</span>
+          </div>
           <h3>صياغة نص أو وصف تسويقي</h3>
-          <p class="subtitle">تجهيز وصف مختصر وجاهز لمنتج أو خدمة رقمية.</p>
-          <span class="price">0.01 Pi</span>
+          <p class="service-desc">تجهيز وصف مختصر وجاهز لمنتج أو خدمة رقمية بأسلوب جذاب يزيد المبيعات.</p>
+          <div class="price-row">
+            <span class="price-current" data-price-label>0.01 Pi</span>
+            <span class="price-old" style="display: none;">0.01 Pi</span>
+          </div>
         </div>
         <button class="btn-pay" data-service-id="copy_writing" data-service-name="صياغة نص أو وصف تسويقي">
-          ادفع 0.01 Pi للخدمة
+          اطلب الخدمة الآن — 0.01 Pi
         </button>
       </div>
 
-      <div class="service-card">
+      <!-- 3 -->
+      <div class="service-card" data-category="tech">
         <div>
+          <div class="card-top">
+            <div class="service-icon">📊</div>
+            <span class="cat-pill">التقنية والبيانات</span>
+          </div>
           <h3>إشارة فنية أو ملخص بيانات</h3>
-          <p class="subtitle">قراءة سريعة لقيم أو أرقام محددة بناءً على طلبك.</p>
-          <span class="price">0.01 Pi</span>
+          <p class="service-desc">قراءة سريعة لقيم أو أرقام محددة بناءً على طلبك وتلخيصها في نقاط واضحة.</p>
+          <div class="price-row">
+            <span class="price-current" data-price-label>0.01 Pi</span>
+            <span class="price-old" style="display: none;">0.01 Pi</span>
+          </div>
         </div>
         <button class="btn-pay" data-service-id="data_summary" data-service-name="إشارة فنية أو ملخص بيانات">
-          ادفع 0.01 Pi للخدمة
+          اطلب الخدمة الآن — 0.01 Pi
         </button>
       </div>
 
-      <div class="service-card">
+      <!-- 4 -->
+      <div class="service-card" data-category="marketing">
         <div>
+          <div class="card-top">
+            <div class="service-icon">🚀</div>
+            <span class="cat-pill">التسويق والمحتوى</span>
+          </div>
           <h3>توليد كلمات مفتاحية وعناوين SEO</h3>
-          <p class="subtitle">اقتراح عناوين وكلمات بحثية لرفع ظهور متجرك أو موقعك.</p>
-          <span class="price">0.01 Pi</span>
+          <p class="service-desc">اقتراح عناوين وكلمات بحثية لرفع ظهور متجرك أو موقعك في محركات البحث.</p>
+          <div class="price-row">
+            <span class="price-current" data-price-label>0.01 Pi</span>
+            <span class="price-old" style="display: none;">0.01 Pi</span>
+          </div>
         </div>
         <button class="btn-pay" data-service-id="seo_keywords" data-service-name="توليد كلمات مفتاحية وعناوين SEO">
-          ادفع 0.01 Pi للخدمة
+          اطلب الخدمة الآن — 0.01 Pi
         </button>
       </div>
 
-      <div class="service-card">
+      <!-- 5 -->
+      <div class="service-card" data-category="marketing">
         <div>
+          <div class="card-top">
+            <div class="service-icon">📣</div>
+            <span class="cat-pill">التسويق والمحتوى</span>
+          </div>
           <h3>كتابة منشور تسويقي لمنصات التواصل</h3>
-          <p class="subtitle">صياغة منشور جذاب مع هاشتاقات جاهزة للنشر الفوري.</p>
-          <span class="price">0.01 Pi</span>
+          <p class="service-desc">صياغة منشور جذاب مع هاشتاقات جاهزة للنشر الفوري على منصات التواصل.</p>
+          <div class="price-row">
+            <span class="price-current" data-price-label>0.01 Pi</span>
+            <span class="price-old" style="display: none;">0.01 Pi</span>
+          </div>
         </div>
         <button class="btn-pay" data-service-id="social_post" data-service-name="كتابة منشور تسويقي لمنصات التواصل">
-          ادفع 0.01 Pi للخدمة
+          اطلب الخدمة الآن — 0.01 Pi
         </button>
       </div>
 
-      <div class="service-card">
+      <!-- 6 -->
+      <div class="service-card" data-category="business">
         <div>
+          <div class="card-top">
+            <div class="service-icon">🧭</div>
+            <span class="cat-pill">النمو والأعمال</span>
+          </div>
           <h3>خطة إطلاق سريعة لمشروع أو منتج</h3>
-          <p class="subtitle">تقسيم فكرتك إلى خطوات تنفيذية واضحة وقابلة للتطبيق.</p>
-          <span class="price">0.01 Pi</span>
+          <p class="service-desc">تقسيم فكرتك إلى خطوات تنفيذية واضحة وقابلة للتطبيق خلال أيام.</p>
+          <div class="price-row">
+            <span class="price-current" data-price-label>0.01 Pi</span>
+            <span class="price-old" style="display: none;">0.01 Pi</span>
+          </div>
         </div>
         <button class="btn-pay" data-service-id="idea_plan" data-service-name="خطة إطلاق سريعة لمشروع أو منتج">
-          ادفع 0.01 Pi للخدمة
+          اطلب الخدمة الآن — 0.01 Pi
         </button>
       </div>
 
-      <div class="service-card">
+      <!-- 7 -->
+      <div class="service-card" data-category="marketing">
         <div>
+          <div class="card-top">
+            <div class="service-icon">📝</div>
+            <span class="cat-pill">التسويق والمحتوى</span>
+          </div>
           <h3>تدقيق لغوي وإعادة صياغة احترافية</h3>
-          <p class="subtitle">تحسين صياغة أي نص عربي وتصحيح أخطائه الإملائية والأسلوبية.</p>
-          <span class="price">0.01 Pi</span>
+          <p class="service-desc">تحسين صياغة أي نص عربي وتصحيح أخطائه الإملائية والأسلوبية باحترافية.</p>
+          <div class="price-row">
+            <span class="price-current" data-price-label>0.01 Pi</span>
+            <span class="price-old" style="display: none;">0.01 Pi</span>
+          </div>
         </div>
         <button class="btn-pay" data-service-id="text_polish" data-service-name="تدقيق لغوي وإعادة صياغة احترافية">
-          ادفع 0.01 Pi للخدمة
+          اطلب الخدمة الآن — 0.01 Pi
         </button>
       </div>
 
-      <div class="service-card">
+      <!-- 8 -->
+      <div class="service-card" data-category="business">
         <div>
+          <div class="card-top">
+            <div class="service-icon">❓</div>
+            <span class="cat-pill">النمو والأعمال</span>
+          </div>
           <h3>إعداد أسئلة شائعة (FAQ) لعملائك</h3>
-          <p class="subtitle">صياغة أهم الأسئلة وإجاباتها المقنعة لصفحة المنتج أو الخدمة.</p>
-          <span class="price">0.01 Pi</span>
+          <p class="service-desc">صياغة أهم الأسئلة وإجاباتها المقنعة لصفحة المنتج أو الخدمة لرفع الثقة.</p>
+          <div class="price-row">
+            <span class="price-current" data-price-label>0.01 Pi</span>
+            <span class="price-old" style="display: none;">0.01 Pi</span>
+          </div>
         </div>
         <button class="btn-pay" data-service-id="faq_builder" data-service-name="إعداد أسئلة شائعة (FAQ) لعملائك">
-          ادفع 0.01 Pi للخدمة
+          اطلب الخدمة الآن — 0.01 Pi
         </button>
       </div>
 
-      <div class="service-card">
+      <!-- 9 -->
+      <div class="service-card" data-category="business">
         <div>
+          <div class="card-top">
+            <div class="service-icon">💎</div>
+            <span class="cat-pill">النمو والأعمال</span>
+          </div>
           <h3>اقتراح باقات تسعير وعرض ترويجي</h3>
-          <p class="subtitle">تصميم هيكل أسعار وعرض إقناعي لزيادة مبيعاتك وتحويل الزوار.</p>
-          <span class="price">0.01 Pi</span>
+          <p class="service-desc">تصميم هيكل أسعار وعرض إقناعي لزيادة مبيعاتك وتحويل الزوار إلى مشترين.</p>
+          <div class="price-row">
+            <span class="price-current" data-price-label>0.01 Pi</span>
+            <span class="price-old" style="display: none;">0.01 Pi</span>
+          </div>
         </div>
         <button class="btn-pay" data-service-id="pricing_offer" data-service-name="اقتراح باقات تسعير وعرض ترويجي">
-          ادفع 0.01 Pi للخدمة
+          اطلب الخدمة الآن — 0.01 Pi
+        </button>
+      </div>
+
+      <!-- 10 (New Service 1) -->
+      <div class="service-card" data-category="business">
+        <div>
+          <div class="card-top">
+            <div class="service-icon">🎯</div>
+            <span class="cat-pill">النمو والأعمال • جديد</span>
+          </div>
+          <h3>تحليل منافسين ونقاط التميز</h3>
+          <p class="service-desc">تحديد نقاط القوة والفرص التي تجعل منتجك أو خدمتك تتفوق في السوق.</p>
+          <div class="price-row">
+            <span class="price-current" data-price-label>0.01 Pi</span>
+            <span class="price-old" style="display: none;">0.01 Pi</span>
+          </div>
+        </div>
+        <button class="btn-pay" data-service-id="competitor_scan" data-service-name="تحليل منافسين ونقاط التميز">
+          اطلب الخدمة الآن — 0.01 Pi
+        </button>
+      </div>
+
+      <!-- 11 (New Service 2) -->
+      <div class="service-card" data-category="marketing">
+        <div>
+          <div class="card-top">
+            <div class="service-icon">📩</div>
+            <span class="cat-pill">التسويق والمحتوى • جديد</span>
+          </div>
+          <h3>صياغة رسالة بيع أو تواصل مباشر</h3>
+          <p class="service-desc">إعداد رسالة إقناع احترافية لإرسالها للعملاء أو الشركاء عبر واتساب أو البريد.</p>
+          <div class="price-row">
+            <span class="price-current" data-price-label>0.01 Pi</span>
+            <span class="price-old" style="display: none;">0.01 Pi</span>
+          </div>
+        </div>
+        <button class="btn-pay" data-service-id="sales_pitch" data-service-name="صياغة رسالة بيع أو تواصل مباشر">
+          اطلب الخدمة الآن — 0.01 Pi
+        </button>
+      </div>
+
+      <!-- 12 (New Service 3) -->
+      <div class="service-card" data-category="tech">
+        <div>
+          <div class="card-top">
+            <div class="service-icon">🗓️</div>
+            <span class="cat-pill">التقنية والبيانات • جديد</span>
+          </div>
+          <h3>جدول أفكار محتوى لـ 7 أيام</h3>
+          <p class="service-desc">خطة مواضيع يومية متكاملة لمدة أسبوع لتنشيط حسابك أو متجرك باستمرار.</p>
+          <div class="price-row">
+            <span class="price-current" data-price-label>0.01 Pi</span>
+            <span class="price-old" style="display: none;">0.01 Pi</span>
+          </div>
+        </div>
+        <button class="btn-pay" data-service-id="content_week" data-service-name="جدول أفكار محتوى لـ 7 أيام">
+          اطلب الخدمة الآن — 0.01 Pi
         </button>
       </div>
     </section>
 
+    <!-- Result Card -->
     <div id="resultCard" class="result-card" style="display: none;">
       <h3 id="resultTitle" class="result-title"></h3>
       <p id="resultSummary" style="margin: 0; line-height: 1.7;"></p>
       <ul id="resultTips"></ul>
     </div>
 
+    <!-- Status Console -->
     <div id="statusLog" class="status-box">الحالة: جاري تهيئة الاتصال بخادم Mainnet...</div>
+
+    <!-- Bottom Complaints & Support Center with Dedicated Sections -->
+    <section id="complaintsSection" class="complaints-section">
+      <div class="complaints-header">
+        <div>
+          <h2>🛡️ خدمة ومركز الشكاوى والدعم الفني</h2>
+          <p style="margin: 4px 0 0; color: var(--muted); font-size: 0.88rem;">
+            اختر القسم المناسب لمشكلتك أو ملاحظتك وأرسل تفاصيلها ليتم توثيقها ومتابعتها.
+          </p>
+        </div>
+        <span class="badge-tag" id="complaintCountBadge">0 بلاغ مسجل</span>
+      </div>
+
+      <!-- Dedicated Complaint Sections Cards -->
+      <div class="complaint-topics-grid" id="complaintTopicsGrid">
+        <button type="button" class="topic-card selected" data-topic="المدفوعات والمحفظة">
+          <strong>💳 قسم المدفوعات والمحفظة</strong>
+          <span>تعليق الدفع، تأخر التأكيد، أو الرسوم</span>
+        </button>
+        <button type="button" class="topic-card" data-topic="الخدمات والنتائج">
+          <strong>📦 قسم الخدمات والنتائج</strong>
+          <span>عدم ظهور النتيجة أو مراجعة المخرجات</span>
+        </button>
+        <button type="button" class="topic-card" data-topic="الحساب والنقاط والإحالة">
+          <strong>🎁 قسم الحساب والنقاط والإحالة</strong>
+          <span>الدخول عبر Pi، الحضور 30 يوم، أو الإحالة</span>
+        </button>
+        <button type="button" class="topic-card" data-topic="الواجهة والروابط التقنية">
+          <strong>⚙️ قسم الواجهة والروابط</strong>
+          <span>سرعة الصفحة، عرض الجوال، أو الروابط</span>
+        </button>
+        <button type="button" class="topic-card" data-topic="مقترح أو بلاغ عاجل">
+          <strong>💡 قسم المقترحات والبلاغات</strong>
+          <span>اقتراح خدمة جديدة أو تنبيه عاجل</span>
+        </button>
+      </div>
+
+      <form id="complaintForm">
+        <div class="complaint-form-grid">
+          <div class="field-group">
+            <label for="complaintSectionSelect">القسم المختار</label>
+            <select id="complaintSectionSelect">
+              <option value="المدفوعات والمحفظة">المدفوعات والمحفظة</option>
+              <option value="الخدمات والنتائج">الخدمات والنتائج</option>
+              <option value="الحساب والنقاط والإحالة">الحساب والنقاط والإحالة</option>
+              <option value="الواجهة والروابط التقنية">الواجهة والروابط التقنية</option>
+              <option value="مقترح أو بلاغ عاجل">مقترح أو بلاغ عاجل</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="complaintRefInput">رقم معاملة أو اسم خدمة (اختياري)</label>
+            <input id="complaintRefInput" type="text" placeholder="مثال: txid أو اسم الخدمة أو الرابط..." />
+          </div>
+        </div>
+
+        <div class="field-group" style="margin-bottom: 14px;">
+          <label for="complaintDetailsInput">شرح الشكوى أو الملاحظة</label>
+          <textarea id="complaintDetailsInput" required placeholder="اكتب تفاصيل المشكلة بوضوح لنساعدك بشكل أسرع..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit-complaint">إرسال الشكوى الآن</button>
+      </form>
+
+      <div id="complaintsList" class="complaints-list"></div>
+    </section>
   </div>
+
+  <div id="toast" class="toast"></div>
 
   <script>
     const SANDBOX_MODE = false;
-    const SERVICE_PRICE_PI = 0.01;
+    const BASE_PRICE_PI = 0.01;
+    const DISCOUNTED_PRICE_PI = 0.005; // خصم 50%
     const BACKEND_URL = "https://nabdpi-services.onrender.com";
+    const STORAGE_KEY = "nabdpi_loyalty_v1";
+    const COMPLAINTS_KEY = "nabdpi_complaints_v1";
 
     let currentUser = null;
     let backendAwake = false;
-    let pendingContext = { serviceId: "", serviceName: "", userInput: "" };
+    let pendingContext = { serviceId: "", serviceName: "", userInput: "", paidAmount: BASE_PRICE_PI };
+
+    let loyaltyState = {
+      points: 0,
+      streakDays: 0,
+      lastCheckinDate: "",
+      discount50Active: false,
+      referredBy: "",
+      referralBonusClaimed: false
+    };
+
+    let complaintsData = [];
 
     const statusLog = document.getElementById("statusLog");
     const loginBtn = document.getElementById("piLoginBtn");
@@ -242,22 +1081,289 @@
     const resultTitle = document.getElementById("resultTitle");
     const resultSummary = document.getElementById("resultSummary");
     const resultTips = document.getElementById("resultTips");
+    const toastEl = document.getElementById("toast");
+
+    function showToast(text) {
+      toastEl.textContent = text;
+      toastEl.style.display = "block";
+      setTimeout(() => { toastEl.style.display = "none"; }, 3200);
+    }
 
     function logStatus(msg) {
       const time = new Date().toLocaleTimeString("ar-SA");
       statusLog.textContent = `[${time}] ${msg}`;
     }
 
+    function loadLoyalty() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (saved) loyaltyState = { ...loyaltyState, ...saved };
+      } catch (e) {}
+
+      const params = new URLSearchParams(window.location.search);
+      const refParam = params.get("ref");
+      if (refParam && !loyaltyState.referralBonusClaimed) {
+        loyaltyState.referredBy = refParam;
+        loyaltyState.points += 50;
+        loyaltyState.referralBonusClaimed = true;
+        saveLoyalty();
+        showToast(`🎁 تم تفعيل دعوة @${refParam} وحصلت على +50 نقطة ترحيبية!`);
+      }
+      updateLoyaltyUI();
+    }
+
+    function saveLoyalty() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(loyaltyState));
+      } catch (e) {}
+    }
+
+    function getActivePrice() {
+      return (loyaltyState.streakDays >= 30 || loyaltyState.discount50Active)
+        ? DISCOUNTED_PRICE_PI
+        : BASE_PRICE_PI;
+    }
+
+    function updateLoyaltyUI() {
+      const hasDiscount = loyaltyState.streakDays >= 30 || loyaltyState.discount50Active;
+
+      document.getElementById("pointsBalance").textContent = loyaltyState.points;
+      document.getElementById("streakCount").textContent = Math.min(loyaltyState.streakDays, 30);
+      const pct = Math.min((loyaltyState.streakDays / 30) * 100, 100);
+      document.getElementById("streakFill").style.width = `${pct}%`;
+
+      const discountBadge = document.getElementById("discountBadge");
+      if (hasDiscount) {
+        discountBadge.textContent = "✓ خصم 50% مُفعّل الآن";
+        discountBadge.classList.add("badge-active-discount");
+      } else {
+        discountBadge.textContent = `متبقي ${Math.max(30 - loyaltyState.streakDays, 0)} يوم لخصم 50%`;
+        discountBadge.classList.remove("badge-active-discount");
+      }
+
+      const todayStr = new Date().toISOString().slice(0, 10);
+      const checkinBtn = document.getElementById("dailyCheckinBtn");
+      if (loyaltyState.lastCheckinDate === todayStr) {
+        checkinBtn.textContent = "✓ تم تسجيل حضور اليوم";
+        checkinBtn.disabled = true;
+        checkinBtn.style.opacity = "0.7";
+      } else {
+        checkinBtn.textContent = "تسجيل حضور اليوم (+20 نقطة)";
+        checkinBtn.disabled = false;
+        checkinBtn.style.opacity = "1";
+      }
+
+      document.querySelectorAll(".service-card").forEach((card) => {
+        const currentEl = card.querySelector("[data-price-label]");
+        const oldEl = card.querySelector(".price-old");
+        const payBtn = card.querySelector(".btn-pay");
+
+        if (hasDiscount) {
+          currentEl.textContent = `${DISCOUNTED_PRICE_PI} Pi (خصم 50%)`;
+          oldEl.style.display = "inline";
+          payBtn.textContent = `اطلب بخصم 50% — ${DISCOUNTED_PRICE_PI} Pi`;
+        } else {
+          currentEl.textContent = `${BASE_PRICE_PI} Pi`;
+          oldEl.style.display = "none";
+          payBtn.textContent = `اطلب الخدمة الآن — ${BASE_PRICE_PI} Pi`;
+        }
+      });
+
+      const refInput = document.getElementById("refLinkInput");
+      const baseUrl = window.location.origin + window.location.pathname;
+      if (currentUser && currentUser.username) {
+        refInput.value = `${baseUrl}?ref=${encodeURIComponent(currentUser.username)}`;
+      } else {
+        refInput.value = `${baseUrl}?ref=pioneer`;
+      }
+
+      if (loyaltyState.referredBy) {
+        document.getElementById("refStatusText").textContent = `مرتبط بدعوة: @${loyaltyState.referredBy}`;
+      }
+    }
+
+    // Complaints System Logic
+    const complaintSectionSelect = document.getElementById("complaintSectionSelect");
+    const complaintsListEl = document.getElementById("complaintsList");
+    const complaintCountBadge = document.getElementById("complaintCountBadge");
+
+    function syncTopicSelection(topicValue) {
+      complaintSectionSelect.value = topicValue;
+      document.querySelectorAll(".topic-card").forEach((card) => {
+        card.classList.toggle("selected", card.getAttribute("data-topic") === topicValue);
+      });
+    }
+
+    document.querySelectorAll(".topic-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        const topic = card.getAttribute("data-topic");
+        syncTopicSelection(topic);
+        document.getElementById("complaintDetailsInput").focus();
+      });
+    });
+
+    complaintSectionSelect.addEventListener("change", (e) => {
+      syncTopicSelection(e.target.value);
+    });
+
+    function renderComplaints() {
+      complaintCountBadge.textContent = `${complaintsData.length} بلاغ مسجل`;
+      complaintsListEl.innerHTML = "";
+
+      if (!complaintsData.length) return;
+
+      complaintsData.slice(0, 6).forEach((item) => {
+        const div = document.createElement("div");
+        div.className = "complaint-item";
+        div.innerHTML = `
+          <div class="complaint-item-top">
+            <span class="ticket-id">${item.ticketId} • ${item.section}</span>
+            <span class="ticket-status">${item.status}</span>
+          </div>
+          <p style="margin: 0; font-size: 0.9rem; color: #f1f5f9;">${item.details}</p>
+          <div style="margin-top: 6px; font-size: 0.78rem; color: var(--muted);">
+            ${item.refCode ? `المرجع: ${item.refCode} • ` : ""}${item.createdAt}
+          </div>
+        `;
+        complaintsListEl.appendChild(div);
+      });
+    }
+
+    function loadComplaints() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(COMPLAINTS_KEY) || "[]");
+        if (Array.isArray(saved)) complaintsData = saved;
+      } catch (e) {}
+      renderComplaints();
+    }
+
+    function saveComplaints() {
+      try {
+        localStorage.setItem(COMPLAINTS_KEY, JSON.stringify(complaintsData));
+      } catch (e) {}
+    }
+
+    document.getElementById("complaintForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const section = complaintSectionSelect.value;
+      const refCode = document.getElementById("complaintRefInput").value.trim();
+      const details = document.getElementById("complaintDetailsInput").value.trim();
+      if (!details) return;
+
+      const ticketId = `CMP-${Math.floor(100000 + Math.random() * 900000)}`;
+      const newComplaint = {
+        ticketId,
+        section,
+        refCode,
+        details,
+        username: currentUser ? currentUser.username : "guest",
+        status: "تم الاستلام",
+        createdAt: new Date().toLocaleString("ar-SA")
+      };
+
+      try {
+        await fetch(`${BACKEND_URL}/api/complaints`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(newComplaint)
+        });
+      } catch (err) {
+        // Fallback to local record if backend route isn't deployed yet
+      }
+
+      complaintsData.unshift(newComplaint);
+      saveComplaints();
+      renderComplaints();
+
+      document.getElementById("complaintDetailsInput").value = "";
+      document.getElementById("complaintRefInput").value = "";
+      showToast(`✅ تم تسجيل شكواك برقم ${ticketId} ضمن قسم (${section})`);
+      logStatus(`تم تسجيل بلاغ جديد (${ticketId}) في قسم "${section}".`);
+    });
+
+    // Daily Check-in Handler (30-Day Streak)
+    document.getElementById("dailyCheckinBtn").addEventListener("click", () => {
+      const todayStr = new Date().toISOString().slice(0, 10);
+      if (loyaltyState.lastCheckinDate === todayStr) return;
+
+      const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+      if (loyaltyState.lastCheckinDate === yesterday) {
+        loyaltyState.streakDays += 1;
+      } else {
+        loyaltyState.streakDays = loyaltyState.streakDays >= 30 ? 30 : 1;
+      }
+
+      loyaltyState.lastCheckinDate = todayStr;
+      loyaltyState.points += 20;
+
+      if (loyaltyState.streakDays >= 30) {
+        loyaltyState.discount50Active = true;
+        showToast("🎉 مبروك! أتممت 30 يوماً وتم تفعيل خصم 50% على جميع الخدمات!");
+      } else {
+        showToast(`✅ تم تسجيل حضور اليوم (${loyaltyState.streakDays}/30) وإضافة +20 نقطة!`);
+      }
+
+      saveLoyalty();
+      updateLoyaltyUI();
+    });
+
+    // Redeem 300 Points for Instant 50% Discount
+    document.getElementById("redeemDiscountBtn").addEventListener("click", () => {
+      if (loyaltyState.discount50Active || loyaltyState.streakDays >= 30) {
+        showToast("خصم 50% مُفعّل لديك بالفعل!");
+        return;
+      }
+      if (loyaltyState.points < 300) {
+        showToast(`تحتاج إلى 300 نقطة (رصيدك الحالي ${loyaltyState.points} نقطة).`);
+        return;
+      }
+      loyaltyState.points -= 300;
+      loyaltyState.discount50Active = true;
+      saveLoyalty();
+      updateLoyaltyUI();
+      showToast("🎉 تم استبدال 300 نقطة وتفعيل خصم 50% على الخدمات!");
+    });
+
+    // Copy Referral Link
+    document.getElementById("copyRefBtn").addEventListener("click", async () => {
+      const refInput = document.getElementById("refLinkInput");
+      try {
+        await navigator.clipboard.writeText(refInput.value);
+        showToast("📋 تم نسخ رابط الإحالة الخاص بك! شاركه لكسب +50 نقطة.");
+      } catch (e) {
+        refInput.select();
+        document.execCommand("copy");
+        showToast("📋 تم نسخ رابط الإحالة!");
+      }
+    });
+
+    // Category Tabs Filtering
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.getAttribute("data-filter");
+
+        document.querySelectorAll(".service-card").forEach((card) => {
+          if (filter === "all" || card.getAttribute("data-category") === filter) {
+            card.style.display = "flex";
+          } else {
+            card.style.display = "none";
+          }
+        });
+      });
+    });
+
     async function wakeUpBackend() {
       try {
-        logStatus("جاري إيقاظ خادم الدفع (قد يستغرق 20-40 ثانية في أول مرة)...");
+        logStatus("جاري إيقاظ خادم الدفع على Mainnet...");
         const res = await fetch(`${BACKEND_URL}/`, { method: "GET" });
         if (res.ok || res.status < 500) {
           backendAwake = true;
           logStatus("الخادم متصل وجاهز على Mainnet. اضغط \"دخول عبر Pi\" للبدء.");
         }
       } catch (e) {
-        logStatus("تنبيه: تعذر الوصول السريع للخادم، سيتم إعادة المحاولة عند الدفع.");
+        logStatus("تنبيه: تعذر الوصول السريع للخادم، سيتم إعادة المحاولة تلقائياً عند الدفع.");
       }
     }
 
@@ -313,9 +1419,36 @@
           title: "هيكلة باقات التسعير والعرض الترويجي",
           summary: `مقترح تسعير وتغليف عرض لزيادة التحويل في: ${topic}`,
           recommendations: [
-            "الباقة الأساسية (0.01 Pi): تنفيذ سريع لطلب واحد بنتيجة فورية ومباشرة.",
+            "الباقة الأساسية: تنفيذ سريع لطلب واحد بنتيجة فورية ومباشرة بسعر رمزي.",
             "الباقة المتقدمة: دمج 3 خدمات معاً مع أولوية في المعالجة ومراجعة إضافية.",
             "ميزة تحفيزية: وضّح للعميل أنه يحصل على النتيجة خلال ثوانٍ بدون انتظار."
+          ]
+        },
+        competitor_scan: {
+          title: "تحليل المنافسين ونقاط التميز المقترحة",
+          summary: `نظرة استراتيجية لتفوق مشروعك في مجال: ${topic}`,
+          recommendations: [
+            `نقطة التفوق الأولى: سرعة التنفيذ والتسليم الفوري في ${topic} مقارنة بالحلول التقليدية.`,
+            "نقطة التفوق الثانية: التسعير الصغير بعملة Pi يزيل تردد العميل الجديد.",
+            "توصية عملية: أبرز تجارب المستخدمين ونتائجهم في أعلى الصفحة لزيادة الثقة."
+          ]
+        },
+        sales_pitch: {
+          title: "رسالة بيع وتواصل مباشر جاهزة للإرسال",
+          summary: `صياغة إقناعية للترويج لـ: ${topic}`,
+          recommendations: [
+            `مرحباً، نساعدك في ${topic} بخطوات سريعة ونتائج جاهزة خلال ثوانٍ وبأقل تكلفة عبر Pi.`,
+            "جرّب الخدمة الآن وشاهد النتيجة مباشرة على شاشتك بدون أي تعقيد.",
+            "اختم بسؤال بسيط: هل تود أن أرسل لك رابط التجربة المباشر؟"
+          ]
+        },
+        content_week: {
+          title: "خطة أفكار محتوى متكاملة لـ 7 أيام",
+          summary: `جدول نشر أسبوعي مقترح حول: ${topic}`,
+          recommendations: [
+            "اليوم 1-2: منشور تعريفي بالمشكلة التي يحلها مشروعك + قصة نجاح أو تجربة سريعة.",
+            "اليوم 3-5: نصيحة عملية قصيرة + مقارنة قبل وبعد + إجابة على أكثر سؤال شائع.",
+            "اليوم 6-7: عرض خاص نهاية الأسبوع + دعوة لمتابعيك لتجربة الخدمة ومشاركة آرائهم."
           ]
         }
       };
@@ -333,15 +1466,10 @@
       const delivery = (order.delivery && order.delivery.title) ? order.delivery : customFallback;
       if (!delivery) return;
 
-      const finalTitle = (customFallback && order.delivery && order.delivery.title === "نتيجة الخدمة")
-        ? customFallback.title
-        : delivery.title;
-      const finalSummary = (customFallback && order.delivery && order.delivery.title === "نتيجة الخدمة")
-        ? customFallback.summary
-        : delivery.summary;
-      const finalTips = (customFallback && order.delivery && order.delivery.title === "نتيجة الخدمة")
-        ? customFallback.recommendations
-        : (delivery.recommendations || []);
+      const isGeneric = order.delivery && order.delivery.title === "نتيجة الخدمة";
+      const finalTitle = (customFallback && isGeneric) ? customFallback.title : delivery.title;
+      const finalSummary = (customFallback && isGeneric) ? customFallback.summary : delivery.summary;
+      const finalTips = (customFallback && isGeneric) ? customFallback.recommendations : (delivery.recommendations || []);
 
       resultTitle.textContent = `${finalTitle} (${order.serviceName || pendingContext.serviceName})`;
       resultSummary.textContent = finalSummary;
@@ -365,7 +1493,7 @@
     }
 
     async function onIncompletePaymentFound(payment) {
-      logStatus(`تم العثور على دفعة غير مكتملة (${payment.identifier})، جاري محاولة إكمالها...`);
+      logStatus(`تم العثور على دفعة غير مكتملة (${payment.identifier})، جاري تسويتها...`);
       try {
         if (payment.transaction && payment.transaction.txid) {
           await fetch(`${BACKEND_URL}/api/pi/complete`, {
@@ -380,10 +1508,10 @@
               username: currentUser ? currentUser.username : "pioneer"
             })
           });
-          logStatus(`تمت تسوية الدفعة السابقة (${payment.identifier}). يمكنك الدفع الآن.`);
+          logStatus(`تمت تسوية الدفعة السابقة (${payment.identifier}).`);
         }
       } catch (e) {
-        logStatus(`تعذر تسوية الدفعة السابقة تلقائياً: ${payment.identifier}`);
+        logStatus(`تعذر تسوية الدفعة السابقة: ${payment.identifier}`);
       }
     }
 
@@ -399,9 +1527,10 @@
         const authResult = await window.Pi.authenticate(["username", "payments"], onIncompletePaymentFound);
         currentUser = authResult.user;
 
-        userBadge.textContent = `مرحباً، @${currentUser.username}`;
+        userBadge.textContent = `@${currentUser.username}`;
         userBadge.style.display = "inline-block";
         loginBtn.textContent = "تحديث الحساب";
+        updateLoyaltyUI();
         logStatus(`تم تسجيل الدخول بنجاح بحساب @${currentUser.username} على Mainnet.`);
       } catch (err) {
         logStatus(`تعذر تسجيل الدخول: ${err && err.message ? err.message : "تم الإلغاء"}`);
@@ -426,17 +1555,20 @@
         if (!currentUser) return;
       }
 
+      const activePrice = getActivePrice();
       const userInput = serviceInputEl.value.trim();
-      pendingContext = { serviceId, serviceName, userInput };
+      pendingContext = { serviceId, serviceName, userInput, paidAmount: activePrice };
 
       const paymentData = {
-        amount: SERVICE_PRICE_PI,
+        amount: activePrice,
         memo: `نبض باي - ${serviceName}`,
         metadata: {
           app: "NabdPi",
           serviceId,
           serviceName,
-          userUid: currentUser.uid
+          userUid: currentUser.uid,
+          referredBy: loyaltyState.referredBy || null,
+          discountApplied: activePrice < BASE_PRICE_PI
         }
       };
 
@@ -474,8 +1606,13 @@
             throw new Error(data.error || "فشل إكمال الدفعة أو تسليم الخدمة");
           }
 
+          loyaltyState.points += 15;
+          saveLoyalty();
+          updateLoyaltyUI();
+
           renderDelivery(data.order);
-          logStatus(`تم دفع ${SERVICE_PRICE_PI} Pi بنجاح وتحويله لمحفظة التطبيق وتسليم الخدمة.`);
+          showToast("🎉 تم الدفع بنجاح وحصلت على +15 نقطة مكافأة!");
+          logStatus(`تم دفع ${pendingContext.paidAmount} Pi بنجاح وتحويله لمحفظة التطبيق وتسليم الخدمة.`);
         },
 
         onCancel: function (paymentId) {
@@ -497,6 +1634,9 @@
         payForService(btn.getAttribute("data-service-id"), btn.getAttribute("data-service-name"));
       });
     });
+
+    loadLoyalty();
+    loadComplaints();
   </script>
 </body>
 </html>
