@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -1290,7 +1291,7 @@
       }
 
       if (window.saveComplaintToFirebase) {
-        window.saveComplaintToFirebase(newComplaint);
+        await window.saveComplaintToFirebase(newComplaint);
       }
 
       complaintsData.unshift(newComplaint);
@@ -1629,7 +1630,7 @@
           }
 
           if (window.saveOrderToFirebase) {
-            window.saveOrderToFirebase({
+            await window.saveOrderToFirebase({
               paymentId,
               txid,
               username: currentUser.username,
