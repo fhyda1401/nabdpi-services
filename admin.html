@@ -71,7 +71,7 @@
     <div id="loginView" class="login-box">
       <h2>🔐 لوحة إدارة NabdPi</h2>
       <input type="email" id="adminEmail" placeholder="البريد الإلكتروني للمدير" value="fhyda488@gmail.com" />
-      <input type="password" id="adminPassword" placeholder="كلمة المرور" />
+      <input type="password" id="adminPassword" placeholder="كلمة المرور" autocomplete="current-password" />
       <button id="loginBtn" class="btn-primary">تسجيل الدخول</button>
       <p id="loginError" style="color: #fda4af; font-size: 0.85rem; text-align: center; margin-top: 10px;"></p>
     </div>
@@ -169,7 +169,8 @@
       try {
         await signInWithEmailAndPassword(auth, email, pass);
       } catch (e) {
-        errEl.textContent = "بيانات الدخول غير صحيحة أو الحساب غير مفعّل.";
+        const code = e && e.code ? ` (${e.code})` : "";
+        errEl.textContent = `بيانات الدخول غير صحيحة أو الحساب غير مفعّل.${code}`;
       }
     });
 
