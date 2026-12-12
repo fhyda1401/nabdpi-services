@@ -1289,6 +1289,10 @@
         // Fallback to local record if backend route isn't deployed yet
       }
 
+      if (window.saveComplaintToFirebase) {
+        window.saveComplaintToFirebase(newComplaint);
+      }
+
       complaintsData.unshift(newComplaint);
       saveComplaints();
       renderComplaints();
@@ -1624,6 +1628,18 @@
             throw new Error(data.error || "فشل إكمال الدفعة أو تسليم الخدمة");
           }
 
+          if (window.saveOrderToFirebase) {
+            window.saveOrderToFirebase({
+              paymentId,
+              txid,
+              username: currentUser.username,
+              serviceId: pendingContext.serviceId,
+              serviceName: pendingContext.serviceName,
+              userInput: pendingContext.userInput,
+              amount: pendingContext.paidAmount
+            });
+          }
+
           loyaltyState.points += 15;
           saveLoyalty();
           updateLoyaltyUI();
@@ -1655,6 +1671,47 @@
 
     loadLoyalty();
     loadComplaints();
+  </script>
+
+  <!-- Firebase Firestore Integration for NabdPi -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBrzxLDNXs62tLU_1G8oHUVL2q8JbeP7Lg",
+      authDomain: "nabdpi-admin.firebaseapp.com",
+      projectId: "nabdpi-admin",
+      storageBucket: "nabdpi-admin.firebasestorage.app",
+      messagingSenderId: "583305452595",
+      appId: "1:583305452595:web:f4b4c4fdd0cd9e0365d746",
+      measurementId: "G-ESSDHMQ9YP"
+    };
+
+    const fbApp = initializeApp(firebaseConfig);
+    const db = getFirestore(fbApp);
+
+    window.saveOrderToFirebase = async function(orderPayload) {
+      try {
+        await addDoc(collection(db, "nabdpi_orders"), {
+          ...orderPayload,
+          createdAt: serverTimestamp()
+        });
+      } catch (e) {
+        console.error("Firebase Order Save Error:", e);
+      }
+    };
+
+    window.saveComplaintToFirebase = async function(complaintPayload) {
+      try {
+        await addDoc(collection(db, "nabdpi_complaints"), {
+          ...complaintPayload,
+          createdAt: serverTimestamp()
+        });
+      } catch (e) {
+        console.error("Firebase Complaint Save Error:", e);
+      }
+    };
   </script>
 </body>
 </html>
