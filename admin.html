@@ -63,6 +63,10 @@
       padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 800;
       background: rgba(34, 197, 94, 0.15); color: #86efac;
     }
+    .badge-danger {
+      padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 800;
+      background: rgba(244, 63, 94, 0.15); color: #fda4af;
+    }
     .status-select { margin: 0; padding: 6px 8px; font-size: 0.82rem; width: auto; }
   </style>
 </head>
@@ -136,13 +140,41 @@
           <tbody id="complaintsTableBody"></tbody>
         </table>
       </div>
+
+      <!-- القسم الجديد: سجل تسجيل الدخول -->
+      <div class="panel">
+        <h3>🔑 سجل تسجيل الدخول</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>البريد الإلكتروني</th>
+              <th>الحالة</th>
+              <th>التفاصيل / رمز الخطأ</th>
+              <th>المتصفح / الجهاز</th>
+              <th>التوقيت</th>
+            </tr>
+          </thead>
+          <tbody id="loginLogsTableBody"></tbody>
+        </table>
+      </div>
     </div>
   </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, collection, query, orderBy, onSnapshot, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import {
+      getFirestore,
+      collection,
+      query,
+      orderBy,
+      limit,
+      onSnapshot,
+      doc,
+      updateDoc,
+      addDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyAi4dy2fjFTuK8dZ5-NWJKXvF_ZAUUsR4g",
@@ -160,6 +192,21 @@
 
     const loginView = document.getElementById("loginView");
     const dashboardView = document.getElementById("dashboardView");
+    let listenersStarted = false;
+
+    async function logLoginAttempt(email, status, note = "دخول لوحة الإدارة") {
+      try {
+        await addDoc(collection(db, "nabdpi_login_logs"), {
+          email: email || "غير محدد",
+          status,
+          note,
+          userAgent: navigator.userAgent,
+          createdAt: serverTimestamp()
+        });
+      } catch (err) {
+        console.error("فشل حفظ سجل الدخول:", err);
+      }
+    }
 
     document.getElementById("loginBtn").addEventListener("click", async () => {
       const email = document.getElementById("adminEmail").value.trim();
@@ -167,10 +214,12 @@
       const errEl = document.getElementById("loginError");
       errEl.textContent = "";
       try {
-        await signInWithEmailAndPassword(auth, email, pass);
+        const cred = await signInWithEmailAndPassword(auth, email, pass);
+        await logLoginAttempt(cred.user.email, "success", "تسجيل دخول ناجح");
       } catch (e) {
-        const code = e && e.code ? ` (${e.code})` : "";
-        errEl.textContent = `بيانات الدخول غير صحيحة أو الحساب غير مفعّل.${code}`;
+        const code = e && e.code ? e.code : "unknown-error";
+        errEl.textContent = `بيانات الدخول غير صحيحة أو الحساب غير مفعّل. (${code})`;
+        await logLoginAttempt(email, "failed", code);
       }
     });
 
@@ -181,7 +230,10 @@
         loginView.style.display = "none";
         dashboardView.style.display = "block";
         document.getElementById("adminUserLabel").textContent = `مدير النظام: ${user.email}`;
-        startRealtimeListeners();
+        if (!listenersStarted) {
+          listenersStarted = true;
+          startRealtimeListeners();
+        }
       } else {
         loginView.style.display = "block";
         dashboardView.style.display = "none";
@@ -252,6 +304,37 @@
             const id = e.target.getAttribute("data-id");
             await updateDoc(doc(db, "nabdpi_complaints", id), { status: e.target.value });
           });
+        });
+      });
+
+      // مستمع سجل تسجيل الدخول (آخر 30 عملية)
+      const logsQ = query(collection(db, "nabdpi_login_logs"), orderBy("createdAt", "desc"), limit(30));
+      onSnapshot(logsQ, (snap) => {
+        const tbody = document.getElementById("loginLogsTableBody");
+        tbody.innerHTML = "";
+
+        if (snap.empty) {
+          tbody.innerHTML = `<tr><td colspan="5" style="color: var(--muted);">لا توجد سجلات دخول مسجلة حتى الآن.</td></tr>`;
+          return;
+        }
+
+        snap.forEach((docSnap) => {
+          const l = docSnap.data();
+          const dateStr = l.createdAt?.toDate ? l.createdAt.toDate().toLocaleString("ar-SA") : "الآن";
+          const isSuccess = l.status === "success";
+          const badgeHtml = isSuccess
+            ? `<span class="badge">ناجح</span>`
+            : `<span class="badge-danger">فشل</span>`;
+
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${l.email || "-"}</td>
+            <td>${badgeHtml}</td>
+            <td style="color: #cbd5e1;">${l.note || "—"}</td>
+            <td style="max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted);" title="${l.userAgent || ""}">${l.userAgent || "-"}</td>
+            <td>${dateStr}</td>
+          `;
+          tbody.appendChild(tr);
         });
       });
     }
